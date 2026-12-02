@@ -583,7 +583,7 @@ $('#lSet').onclick=()=>{
  <label for="sRate">Speed</label><select id="sRate">${RATES.map(r=>`<option value="${r}"${Math.abs(r-rate)<.01?' selected':''}>${r}×</option>`).join('')}</select>
  <label for="sEx">Examples and illustrations</label><select id="sEx"><option value="read"${exMode==='read'?' selected':''}>Read them aloud</option><option value="skip"${exMode==='skip'?' selected':''}>Skip them (says “Skipping Example 4-3”)</option></select>
  <label class="chk"><input type="checkbox" id="sHF"${skipHF?' checked':''}> Skip page headers, footers and page numbers</label>
- <div class="da" style="justify-content:flex-start;margin-top:10px"><button class="btn" id="sTry">Play a sample</button></div><p style="margin-top:14px">For a far more natural voice on iPhone, download a Premium or Enhanced voice (Ava, Zoe or Evan sound best) in Settings, Accessibility, Spoken Content, Voices, English. Then choose it here.</p>
+ <div class="da" style="justify-content:flex-start;margin-top:10px"><button class="btn" id="sTry">Play a sample</button></div>
  <div class="da"><button class="btn" data-a="x">Cancel</button><button class="btn pri" data-a="ok">Save</button></div>`,async a=>{
   if(a!=='ok')return;voiceName=$('#sVoice').value;ls.set('voice',voiceName);rate=+$('#sRate').value;ls.set('rate',rate);
   const hf=$('#sHF').checked,em=$('#sEx').value;if(hf!==skipHF||em!==exMode){skipHF=hf;ls.set('skipHF',hf);exMode=em;ls.set('exMode',em);R.cache.clear();if(R.on){const d=await pageSents(R.p);R.sents=d.sents;R.i=Math.min(R.i,Math.max(0,d.sents.length-1))}}
